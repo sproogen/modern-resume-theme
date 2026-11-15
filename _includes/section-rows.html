@@ -1,0 +1,26 @@
+<ul class="rows">
+{% for item in include.content %}
+  <li>
+    <span class="key">{{ item.label | escape }}</span>
+    <div class="what">
+      {%- if item.what -%}
+        <span class="what-main">{{ item.what | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span>
+      {%- endif -%}
+      {%- for link in item.links -%}
+        <span class="sep">&middot;</span>
+        <span class="rep">[<a href="{{ link.url }}" target="_blank">{{ link.title | escape }}</a>]</span>
+      {%- endfor -%}
+      {%- if item.note -%}
+        <span class="muted note">({{ item.note | escape }})</span>
+      {%- endif -%}
+      {%- comment -%} every venue on its own line below the entry text {%- endcomment -%}
+      {%- for w in item.where -%}
+        <span class="venue">{%- include rows-where.html where=w -%}</span>
+      {%- endfor -%}
+      {%- if item.description -%}
+        <div class="desc">{{ item.description | strip | markdownify }}</div>
+      {%- endif -%}
+    </div>
+  </li>
+{% endfor %}
+</ul>

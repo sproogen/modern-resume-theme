@@ -1,4 +1,9 @@
-# modern-resume-theme [![Gem Version](https://badge.fury.io/rb/modern-resume-theme.svg)](https://badge.fury.io/rb/modern-resume-theme) ![CI workflow](https://github.com/sproogen/modern-resume-theme/workflows/CI%20workflow/badge.svg?branch=master)
+# modern-resume-theme (fork) [![CI workflow](https://github.com/ArquintL/modern-resume-theme/actions/workflows/ci-workflow.yml/badge.svg?branch=master)](https://github.com/ArquintL/modern-resume-theme/actions/workflows/ci-workflow.yml)
+
+> **This is a fork** of [sproogen/modern-resume-theme](https://github.com/sproogen/modern-resume-theme) by James Grant, maintained by [Linard Arquint](https://github.com/ArquintL).
+> It adds the **cards**, **rows** and **bibliography** section layouts (see [Section layouts](#section-layouts)) and depends on plain Jekyll instead of the `github-pages` gem, so it also builds with Jekyll 4 in a GitHub Actions workflow.
+> Use it with `remote_theme: ArquintL/modern-resume-theme` in your `_config.yml`.
+> You can see the fork in action at [linardarquint.com](https://www.linardarquint.com).
 
 *A modern simple static resume template and theme. Powered by Jekyll and GitHub pages.*  
 *Host your own resume on GitHub for **free!***
@@ -8,6 +13,8 @@
 ----
 
 ## Announcements
+
+ - **Nov 2026** (fork) - New section layouts: **cards** shows items as boxes in a grid (e.g. research projects), **rows** shows compact entries with a label column (talks, awards, supervised students, committee work), and **bibliography** renders a publication list from BibTeX with jekyll-scholar. Every section can also start with an `intro` paragraph. See [Section layouts](#section-layouts).
 
  - **Nov 2020** - Content configuration version 2 released. Added a new more configurable way of adding data to the resume. Add as many content sections as you like in what ever order you want. Currently just *text* and *list* but future categories coming soon.
 Full backwards compatibilty with version 1 remains and the documentation for version 1 can be found [here (Version 1 Readme)](https://github.com/sproogen/modern-resume-theme/blob/1.x/README.md).
@@ -100,6 +107,62 @@ content:
 
 ***Note:** The description or content areas (fields starting with `| #`) use markdown, this means that you have the ability to format the section in many different ways and add things such as images, code & syntax highlighting and tables. You can find a good [Markdown cheatsheet here](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet)*
 
+#### Section layouts
+Besides `list` and `text`, three further section layouts are available. Every section may also carry an optional `intro`, a markdown paragraph shown below the section title, and an optional `intro_image` (with `intro_image_alt`), e.g. an SVG, shown to the right of that paragraph and below it on small screens.
+
+**cards** shows each item as a box in a two-column grid, which collapses to a single column on small screens. Useful for research topics, projects or products.
+```
+content:
+  - title: Section Name
+    layout: cards
+    intro: | # optional lead-in paragraph below the section title (markdown)
+      One or two sentences introducing the section.
+    intro_image: images/diagram.svg # optional, shown next to the intro (optional)
+    intro_image_alt: Description of the image
+    content:
+      - title: Card title
+        tagline: Short label shown above the title (optional)
+        description: | # this will include new lines to allow paragraphs
+          What this project is about.
+        links: (optional)
+          - title: Link text
+            icon: Font Awesome icon name (optional)
+            url: Link url
+```
+
+**rows** shows compact entries with a label column next to the text, for example for talks, awards, supervised students or committee work. On small screens the label moves above the text.
+```
+content:
+  - title: Section Name
+    layout: rows
+    content:
+      - label: Left column (eg. a date, a degree or a category)
+        what: Entry text (markdown, single line)
+        where: # list of venues or affiliations (optional), each on its own line below the entry text
+          - Venue, Location
+          - text: Another venue, Location
+            url: Link for this venue (optional)
+        links: (optional)
+          - title: Slides
+            url: Link url
+        note: Text shown in parentheses after the entry (optional)
+        description: | # longer markdown text shown below the entry (optional)
+          Further details
+```
+
+**bibliography** renders a publication list from a BibTeX file with [jekyll-scholar](https://github.com/inukshuk/jekyll-scholar). Each entry shows the formatted reference, `[Abstract]` and `[BibTeX]` disclosures, and links taken from the BibTeX fields `url`/`urltext`, `url1`/`url1text` up to `url4`/`url4text`. The site has to install the plugin and point it at the theme's entry template:
+```
+plugins:
+  - jekyll/scholar
+scholar:
+  bibliography_template: bib
+```
+```
+content:
+  - title: Publications
+    layout: bibliography
+```
+
 #### Additional links
 If you would like to add more than the predefined social links in the config file, then you can use the `additional_links` field to add as many additional links with urls and font awesome icons as you wish.
 
@@ -138,7 +201,7 @@ Any changes you make will automatically build and you will be able to see these 
 
 ## Contributing
 
-Bug reports and pull requests are welcome on GitHub at https://github.com/sproogen/modern-resume-theme. You can view our full guide to contributing [here](https://github.com/sproogen/modern-resume-theme/blob/master/CONTRIBUTING.md)
+For the layouts added in this fork (cards, rows, bibliography), bug reports and pull requests are welcome at https://github.com/ArquintL/modern-resume-theme. For everything else, please contribute upstream: Bug reports and pull requests are welcome on GitHub at https://github.com/sproogen/modern-resume-theme. You can view our full guide to contributing [here](https://github.com/sproogen/modern-resume-theme/blob/master/CONTRIBUTING.md)
 This project is intended to be a safe, welcoming space for collaboration, and contributors are expected to adhere to the [Contributor Covenant](http://contributor-covenant.org) code of conduct.
 
 ----

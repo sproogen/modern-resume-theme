@@ -1,0 +1,63 @@
+// `bibliography` section layout (jekyll-scholar) rendered with _layouts/bib.html.
+$bib-link: #477dca !default;
+$bib-link-hover: #355e98 !default;
+
+ol.bibliography {
+  padding-inline-start: 0;
+
+  li {
+    list-style-type: none;
+  }
+}
+
+// entries are separated by a top margin; the first one sits directly below the heading
+div.bib-entry {
+  margin-top: 3rem;
+}
+
+ol.bibliography > li:first-child > div.bib-entry {
+  margin-top: 0;
+}
+
+// the formatted reference: same size as body paragraphs
+.bib-reference {
+  font-size: 1.6rem;
+  text-align: justify;
+  margin: 0 0 0.75rem;
+
+  // citeproc-ruby 2 wraps parts of an entry in display blocks; keep the entry on one flow
+  .csl-left-margin,
+  .csl-right-inline,
+  .csl-block,
+  .csl-indent {
+    display: inline;
+  }
+
+  br:last-child {
+    display: none;
+  }
+}
+
+div.inline-block-child {
+  font-size: 1.6rem;
+  display: inline-block;
+  vertical-align: top;
+}
+
+span.link-like {
+  color: $bib-link;
+  transition: color 150ms ease;
+
+  &:active,
+  &:focus,
+  &:hover {
+    text-decoration: underline;
+    color: $bib-link-hover;
+  }
+}
+
+// hide the disclosure marker of the [Abstract] / [BibTeX] summaries
+details > summary::marker,
+details > summary::-webkit-details-marker {
+  display: none;
+}
